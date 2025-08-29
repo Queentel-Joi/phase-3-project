@@ -3,17 +3,14 @@ from sqlalchemy import func
 from .database import get_session
 from .models import County, Service, ContactInfo
 
-# ---------------------
-# Validation functions
-# ---------------------
+
 def validate_email(email):
     return "@" in email and "." in email
 
 def validate_phone(phone):
     return phone.isdigit() and 8 <= len(phone) <= 12
 
-# ---------------------
-# CLI functions
+
 
 def show_menu():
     click.secho("\nService Finder CLI", fg="cyan", bold=True)
@@ -101,9 +98,7 @@ def add_service():
 
         click.echo(f"Service '{service_name}' added successfully to {county_name}!")
 
-# ---------------------
-# Main loop
-# ---------------------
+
 def main():
     while True:
         show_menu()
